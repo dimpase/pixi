@@ -107,6 +107,12 @@ To override or change the mapping of conda packages to PyPI packages, you can us
 
 ### Overriding the name mapping
 
+Pixi applies the mapping to packages already selected by the conda solver.
+A mapped package can satisfy the corresponding PyPI requirement even when the two packages have different names.
+For example, the default conda-forge mapping lets `python-lrcalc` satisfy a PyPI requirement for `lrcalc`.
+Declare `python-lrcalc` as a conda dependency to select it explicitly, or let another conda dependency pull it in transitively.
+A PyPI requirement alone does not add a package to the conda solve.
+
 `conda-pypi-map` layers your entries on top of the default mapping.
 For each package, Pixi first consults your entries and falls back to the default mapping only when your mapping does not mention the package.
 As a final fallback, Pixi can assume that the conda package name is also the PyPI package name. This same-name heuristic is enabled by default for conda-forge and for the [conda-pypi](https://github.com/conda/conda-pypi) channel, and can be enabled explicitly for other channels.
